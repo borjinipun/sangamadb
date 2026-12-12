@@ -6,5 +6,11 @@
   "assets": { "directory": "./public", "binding": "ASSETS" },
   "d1_databases": [{ "binding": "DB", "database_name": "sangama-site", "database_id": "", "migrations_dir": "../../migrations/site" }],
   "vars": { "APP_URL": "", "TURNSTILE_SITE_KEY": "" },
-  "observability": { "enabled": true }
+  "observability": { "enabled": true },
+  "env": {
+    "staging": {
+      "vars": { "APP_URL": "https://staging.sangama.example.com", "TURNSTILE_SITE_KEY": "" },
+      "d1_databases": [{ "binding": "DB", "database_name": "sangama-site-staging", "database_id": "", "migrations_dir": "../../migrations/site" }]
+    }
+  }
 }

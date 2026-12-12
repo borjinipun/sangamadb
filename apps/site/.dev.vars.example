@@ -1,0 +1,16 @@
+# Local development variables (copy to `.dev.vars` and fill in real values).
+# This file is gitignored — never commit real secrets.
+
+# Public URL of the deployed site (empty hides demo/workbench links in R1).
+APP_URL=http://localhost:5173
+
+# Turnstile site key (public) — create a widget in Cloudflare dashboard.
+TURNSTILE_SITE_KEY=1x0000000000000000000000000000000000000000
+
+# Turnstile secret (private) — set via `wrangler secret put TURNSTILE_SECRET`
+# in production; locally you can put it here for `wrangler dev`.
+TURNSTILE_SECRET=test-secret
+
+# D1 database binding ID — populated after `wrangler d1 create sangama-site`.
+# Leave empty locally; the DB is wired in wrangler.jsonc.
+# DATABASE_ID=
