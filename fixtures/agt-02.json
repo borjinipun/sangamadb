@@ -1,0 +1,51 @@
+{
+  "simulated": true,
+  "title": "Key lookup on a hot query",
+  "event": {
+    "source": "manual",
+    "externalId": "DEMO-QS-2002",
+    "type": "plan_regression",
+    "instance": "DEMO-SQL01",
+    "occurredAt": "2026-01-15T03:12:00Z"
+  },
+  "evidence": {
+    "jobId": "demo-2",
+    "tool": "querystore.top_regressions",
+    "scrubbedSql": [
+      "SELECT Amount, PostedAt FROM dbo.Transactions WHERE AccountId = @p1 AND PostedAt >= @p2"
+    ],
+    "metrics": {
+      "logicalReadsBefore": 48210,
+      "logicalReadsAfter": 312,
+      "cloneVerified": true
+    },
+    "literalsRemoved": 2,
+    "scrubberVersion": "demo"
+  },
+  "analysis": {
+    "agentId": "AGT-02",
+    "conclusive": true,
+    "rootCause": "The plan seeks a narrow index then performs a key lookup per row. A covering index removes the lookup.",
+    "evidenceRefs": [
+      "metrics.logicalReadsBefore",
+      "metrics.logicalReadsAfter"
+    ],
+    "proposedAction": {
+      "type": "CREATE_INDEX",
+      "params": {
+        "database": "CoreDemo",
+        "schema": "dbo",
+        "table": "Transactions",
+        "indexName": "IX_Transactions_Account_Posted",
+        "keyColumns": [
+          "AccountId",
+          "PostedAt"
+        ],
+        "includeColumns": [
+          "Amount"
+        ],
+        "online": true
+      }
+    }
+  }
+}

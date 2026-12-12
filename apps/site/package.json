@@ -1,0 +1,25 @@
+{
+  "name": "@sangama/site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "dev": "wrangler dev",
+    "build": "echo 'site build (assets wired in T004)'",
+    "test:playwright": "playwright test"
+  },
+  "dependencies": {
+    "hono": "4.13.24",
+    "@sangama/contracts": "workspace:*"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "1.11.3",
+    "@cloudflare/workers-types": "4.20260702.1",
+    "@types/node": "^22",
+    "typescript": "5.9.3",
+    "vitest": "4.1.12",
+    "wrangler": "4",
+    "@playwright/test": "1.53.1"
+  }
+}

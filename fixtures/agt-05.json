@@ -1,0 +1,33 @@
+{
+  "simulated": true,
+  "title": "How do I check Always On send queue lag?",
+  "event": {
+    "source": "manual",
+    "externalId": "DEMO-CHAT-5005",
+    "type": "blocking",
+    "instance": "DEMO-SQL01",
+    "occurredAt": "2026-01-15T03:12:00Z"
+  },
+  "evidence": {
+    "jobId": "demo-5",
+    "tool": "rag.search",
+    "scrubbedSql": [
+      "SELECT database_id, log_send_queue_size, redo_queue_size FROM sys.dm_hadr_database_replica_states"
+    ],
+    "metrics": {
+      "citations": "RB-014 rev 3",
+      "sendQueueKb": 20480
+    },
+    "literalsRemoved": 0,
+    "scrubberVersion": "demo"
+  },
+  "analysis": {
+    "agentId": "AGT-05",
+    "conclusive": true,
+    "rootCause": "Runbook RB-014 rev 3 (demo document) says to check the send queue, then network throughput to the secondary.",
+    "evidenceRefs": [
+      "metrics.citations"
+    ],
+    "proposedAction": null
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "sangama-site",
+  "main": "src/index.tsx",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": { "directory": "./public", "binding": "ASSETS" },
+  "d1_databases": [{ "binding": "DB", "database_name": "sangama-site", "database_id": "", "migrations_dir": "../../migrations/site" }],
+  "vars": { "APP_URL": "", "TURNSTILE_SITE_KEY": "" },
+  "observability": { "enabled": true }
+}

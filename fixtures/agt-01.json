@@ -1,0 +1,43 @@
+{
+  "simulated": true,
+  "title": "Blocking chain on the ledger table",
+  "event": {
+    "source": "dynatrace",
+    "externalId": "DEMO-P-1001",
+    "type": "blocking",
+    "instance": "DEMO-SQL01",
+    "occurredAt": "2026-01-15T03:12:00Z"
+  },
+  "evidence": {
+    "jobId": "demo-1",
+    "tool": "sql.blocking_tree",
+    "scrubbedSql": [
+      "UPDATE dbo.Accounts SET Balance = Balance - @p1 WHERE AccountId = @p2"
+    ],
+    "metrics": {
+      "headBlockerSpid": 87,
+      "blockedSessions": 14,
+      "topWait": "LCK_M_X",
+      "maxWaitSeconds": 142
+    },
+    "literalsRemoved": 2,
+    "scrubberVersion": "demo"
+  },
+  "analysis": {
+    "agentId": "AGT-01",
+    "conclusive": true,
+    "rootCause": "Session 87 holds an exclusive lock inside an open transaction. 14 sessions are queued behind it.",
+    "evidenceRefs": [
+      "metrics.headBlockerSpid",
+      "metrics.topWait"
+    ],
+    "proposedAction": {
+      "type": "KILL_SESSION",
+      "params": {
+        "spid": 87,
+        "loginTimeUtc": "2026-01-15T03:05:11Z",
+        "queryHash": "0x1A2B3C4D5E6F7081"
+      }
+    }
+  }
+}

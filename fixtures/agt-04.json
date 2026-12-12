@@ -1,0 +1,38 @@
+{
+  "simulated": true,
+  "title": "Transaction log filling up",
+  "event": {
+    "source": "splunk",
+    "externalId": "DEMO-LOG-4004",
+    "type": "log_full",
+    "instance": "DEMO-SQL01",
+    "occurredAt": "2026-01-15T03:12:00Z"
+  },
+  "evidence": {
+    "jobId": "demo-4",
+    "tool": "sql.log_space",
+    "scrubbedSql": [],
+    "metrics": {
+      "logUsedPct": 91,
+      "logReuseWait": "LOG_BACKUP",
+      "openTransactions": 0
+    },
+    "literalsRemoved": 0,
+    "scrubberVersion": "demo"
+  },
+  "analysis": {
+    "agentId": "AGT-04",
+    "conclusive": true,
+    "rootCause": "Log reuse is waiting on a log backup. No open transaction is holding the log.",
+    "evidenceRefs": [
+      "metrics.logReuseWait"
+    ],
+    "proposedAction": {
+      "type": "LOG_BACKUP",
+      "params": {
+        "database": "CoreDemo",
+        "backupDeviceName": "DemoLogDevice"
+      }
+    }
+  }
+}

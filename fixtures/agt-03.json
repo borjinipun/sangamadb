@@ -1,0 +1,42 @@
+{
+  "simulated": true,
+  "title": "Time-bound read access for an analyst",
+  "event": {
+    "source": "servicenow",
+    "externalId": "DEMO-RITM-3003",
+    "type": "access_request",
+    "instance": "DEMO-SQL01",
+    "occurredAt": "2026-01-15T03:12:00Z"
+  },
+  "evidence": {
+    "jobId": "demo-3",
+    "tool": "security.principal_check",
+    "scrubbedSql": [],
+    "metrics": {
+      "inRequiredAdGroup": true,
+      "sodViolation": false,
+      "managerApproved": true
+    },
+    "literalsRemoved": 0,
+    "scrubberVersion": "demo"
+  },
+  "analysis": {
+    "agentId": "AGT-03",
+    "conclusive": true,
+    "rootCause": "The request fits policy as read-only access to the Reporting schema for 8 hours.",
+    "evidenceRefs": [
+      "metrics.inRequiredAdGroup",
+      "metrics.sodViolation"
+    ],
+    "proposedAction": {
+      "type": "ACCESS_GRANT",
+      "params": {
+        "database": "CoreDemo",
+        "principal": "CORP\\demo.analyst",
+        "schema": "Reporting",
+        "permission": "SELECT",
+        "ttlHours": 8
+      }
+    }
+  }
+}

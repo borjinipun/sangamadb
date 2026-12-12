@@ -1,0 +1,19 @@
+node_modules/
+dist/
+.wrangler/
+.dev.vars
+.env*
+bin/
+obj/
+*.pfx
+*.key
+*.pem
+
+# macOS
+.DS_Store
+**/.DS_Store
+
+# Test artifacts
+apps/site/test-results/
+apps/site/playwright-report/
+*.last-run.json
